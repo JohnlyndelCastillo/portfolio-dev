@@ -2,7 +2,7 @@
   <section id="contact" class="section-pad border-t border-line">
     <div class="container-page">
       <div
-        class="relative overflow-hidden rounded-3xl bg-[#0C1311] px-4 py-8 dark:border dark:border-line sm:px-8 sm:py-12 lg:px-12 lg:py-14"
+        class="relative overflow-hidden rounded-3xl bg-[#141413] px-4 py-8 dark:border dark:border-line sm:px-8 sm:py-12 lg:px-12 lg:py-14"
       >
         <div class="pointer-events-none absolute inset-0 grid-bg-dark" aria-hidden="true"></div>
         <PixelBackdrop variant="night" />
@@ -106,7 +106,7 @@
               aria-live="polite"
             >
               <span
-                class="flex h-10 w-10 items-center justify-center rounded-full bg-accent text-white dark:text-[#0B110F]"
+                class="flex h-10 w-10 items-center justify-center rounded-full bg-accent text-white dark:text-[#141413]"
               >
                 <Icon icon="mdi:check" class="text-xl" aria-hidden="true" />
               </span>
@@ -217,8 +217,8 @@
                   </span>
                 </div>
 
-                <div class="max-w-full overflow-x-auto">
-                  <div ref="turnstileContainer"></div>
+                <div class="w-full min-w-0">
+                  <div ref="turnstileContainer" class="flex w-full min-w-0 justify-center"></div>
                 </div>
                 <span v-if="errors.turnstile" class="field-error">{{ errors.turnstile }}</span>
 

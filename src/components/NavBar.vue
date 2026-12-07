@@ -1,5 +1,5 @@
 <template>
-  <header class="sticky top-0 z-50 border-b border-line/80 bg-canvas/85 backdrop-blur-xl">
+  <header class="sticky top-0 z-50 border-b border-line/80 bg-canvas/95 backdrop-blur-sm lg:bg-canvas/85 lg:backdrop-blur-xl">
     <div class="container-page flex h-[72px] items-center justify-between">
       <router-link
         to="/#profile"
@@ -8,7 +8,7 @@
         @click="closeMenu"
       >
         <span
-          class="flex h-9 w-9 items-center justify-center rounded-xl bg-[#111614] text-white shadow-sm transition duration-300 ease-smooth group-hover:bg-accent-dark dark:bg-[#16211D] dark:ring-1 dark:ring-white/10"
+          class="flex h-9 w-9 items-center justify-center rounded-xl bg-[#141413] text-white shadow-sm transition duration-300 ease-smooth group-hover:bg-accent-dark dark:bg-[#24221F] dark:ring-1 dark:ring-white/10"
         >
           <Icon icon="mdi:check-bold" class="text-lg text-[#6EE7B7]" aria-hidden="true" />
         </span>

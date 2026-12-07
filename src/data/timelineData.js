@@ -39,20 +39,20 @@ export const awards = [
     title: 'Best Effort Award',
     org: 'Sun Asterisk Philippines',
     files: [
-      { label: 'Award 1', file: '/awards/JDC-BE-1.pdf' },
-      { label: 'Award 2', file: '/awards/JDC-BE-2.pdf' },
+      { label: 'Award 1', preview: '/awards/previews/JDC-BE-1.webp' },
+      { label: 'Award 2', preview: '/awards/previews/JDC-BE-2.webp' },
     ],
   },
   {
     icon: 'mdi:hand-heart',
     title: 'Special Thanks Award',
     org: 'Sun Asterisk Philippines',
-    files: [{ label: 'Award 1', file: '/awards/JDC-ST-1.pdf' }],
+    files: [{ label: 'Award 1', preview: '/awards/previews/JDC-ST-1.webp' }],
   },
   {
     icon: 'mdi:trending-up',
     title: 'Most Improved Player',
     org: 'Sun Asterisk Philippines',
-    files: [{ label: 'Award 1', file: '/awards/JDC-MIP-1.pdf' }],
+    files: [{ label: 'Award 1', preview: '/awards/previews/JDC-MIP-1.webp' }],
   },
 ]
