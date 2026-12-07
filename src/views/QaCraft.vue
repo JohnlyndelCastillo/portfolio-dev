@@ -35,7 +35,7 @@
               {{ step.number }}
             </span>
             <span
-              class="flex h-10 w-10 items-center justify-center rounded-xl bg-accent-soft text-accent transition duration-300 group-hover:bg-accent group-hover:text-white dark:group-hover:text-[#0B110F]"
+              class="flex h-10 w-10 items-center justify-center rounded-xl bg-accent-soft text-accent transition duration-300 group-hover:bg-accent group-hover:text-white dark:group-hover:text-[#141413]"
             >
               <Icon :icon="step.icon" class="text-xl" aria-hidden="true" />
             </span>
@@ -62,7 +62,7 @@
         class="mt-6 flex flex-col gap-4 rounded-2xl border border-line bg-canvas p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6"
       >
         <div class="flex items-start gap-3">
-          <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#111614] text-[#6EE7B7] dark:bg-[#0C1311] dark:ring-1 dark:ring-white/10">
+          <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#141413] text-[#6EE7B7] dark:bg-[#24221F] dark:ring-1 dark:ring-white/10">
             <Icon icon="mdi:robot-outline" class="text-xl" aria-hidden="true" />
           </span>
           <div>

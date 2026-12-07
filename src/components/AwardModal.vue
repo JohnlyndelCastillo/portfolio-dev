@@ -6,7 +6,7 @@
       aria-modal="true"
       aria-labelledby="award-dialog-title"
     >
-      <div class="absolute inset-0 bg-[#0C1311]/70 backdrop-blur-sm" @click="emit('close')"></div>
+      <div class="absolute inset-0 bg-[#141413]/70 backdrop-blur-sm" @click="emit('close')"></div>
 
       <div
         ref="dialog"
@@ -44,7 +44,7 @@
         <div v-if="award.files.length > 1" class="flex shrink-0 overflow-x-auto border-b border-line">
           <button
             v-for="(file, index) in award.files"
-            :key="file.file"
+            :key="file.preview"
             type="button"
             class="whitespace-nowrap border-r border-line px-4 py-2.5 text-xs font-semibold transition"
             :class="
@@ -59,48 +59,22 @@
           </button>
         </div>
 
-        <div class="min-h-0 flex-1 overflow-hidden">
-          <iframe
-            :src="activeFile.file"
-            class="hidden h-full min-h-[60vh] w-full border-0 sm:block"
-            :title="`${award.title} certificate`"
-          ></iframe>
-
-          <div class="flex min-h-[40vh] flex-col items-center justify-center gap-4 p-8 text-center sm:hidden">
-            <span class="flex h-14 w-14 items-center justify-center rounded-2xl bg-red-50 text-red-500 dark:bg-red-950/40 dark:text-red-400">
-              <Icon icon="mdi:file-pdf-box" class="text-3xl" aria-hidden="true" />
-            </span>
-            <div>
-              <p class="font-display text-base font-bold text-ink">PDF preview works best on desktop</p>
-              <p class="mt-1 text-sm text-ink-muted">
-                Open the certificate in a new tab to view it on this device.
-              </p>
-            </div>
-            <a
-              :href="activeFile.file"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn-primary"
-            >
-              Open certificate
-              <Icon icon="mdi:open-in-new" class="text-base" aria-hidden="true" />
-            </a>
-          </div>
+        <div class="min-h-0 flex-1 overflow-auto overscroll-contain bg-canvas p-2 sm:p-4">
+          <img
+            :src="activeFile.preview"
+            :alt="`${award.title} certificate`"
+            class="mx-auto block h-auto max-h-[62vh] w-auto max-w-full object-contain"
+            decoding="async"
+          />
         </div>
 
         <div
-          class="flex flex-col gap-2 border-t border-line px-5 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-6"
+          class="flex shrink-0 items-center justify-between gap-3 border-t border-line px-5 py-3 sm:px-6"
         >
-          <p class="text-[11px] font-medium text-ink-soft">PDF certificate</p>
-          <a
-            :href="activeFile.file"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 text-xs font-semibold text-ink transition hover:text-accent"
-          >
-            Open in new tab
-            <Icon icon="mdi:open-in-new" class="text-sm" aria-hidden="true" />
-          </a>
+          <p class="text-[11px] font-medium text-ink-soft">Certificate preview</p>
+          <p v-if="award.files.length > 1" class="text-[11px] text-ink-muted">
+            {{ activeFile.label }} · {{ activeFileIndex + 1 }} of {{ award.files.length }}
+          </p>
         </div>
       </div>
     </div>
@@ -137,7 +111,7 @@ function handleKeydown(event) {
   if (event.key !== 'Tab' || !dialog.value) return
 
   const focusable = dialog.value.querySelectorAll(
-    'a[href], button:not([disabled]), iframe, [tabindex]:not([tabindex="-1"])',
+    'button:not([disabled]), [tabindex]:not([tabindex="-1"])',
   )
   if (!focusable.length) return
 

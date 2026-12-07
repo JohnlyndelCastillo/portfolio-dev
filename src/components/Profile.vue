@@ -3,7 +3,7 @@
     <div class="pointer-events-none absolute inset-0 grid-bg" aria-hidden="true"></div>
     <PixelBackdrop variant="hero" />
     <div
-      class="pointer-events-none absolute -right-40 -top-24 h-[520px] w-[520px] rounded-full bg-accent/[0.06] blur-3xl"
+      class="pointer-events-none absolute -right-40 -top-24 h-[520px] w-[520px] rounded-full bg-[#D97757]/[0.055] blur-2xl sm:blur-3xl"
       aria-hidden="true"
     ></div>
 
@@ -21,7 +21,6 @@
         >
           I help teams ship software that
           <span class="text-accent">holds up.</span>
-          <PixelRobot />
         </h1>
 
         <p class="mt-6 max-w-xl text-[17px] leading-[1.7] text-ink-muted sm:text-[19px]">
@@ -84,7 +83,7 @@
         <div class="absolute -inset-5 rounded-[2rem] bg-accent/[0.07] blur-2xl" aria-hidden="true"></div>
 
         <div
-          class="relative overflow-hidden rounded-2xl border border-white/10 bg-[#0C1311] shadow-report"
+          class="relative overflow-hidden rounded-2xl border border-white/10 bg-[#141413] shadow-report"
           role="region"
           aria-label="Interactive QA suite runner"
         >
@@ -237,7 +236,6 @@ import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { Icon } from '@iconify/vue'
 import { socialLinks } from '@/data/siteData'
 import PixelBackdrop from '@/components/PixelBackdrop.vue'
-import PixelRobot from '@/components/PixelRobot.vue'
 
 const suites = [
   {

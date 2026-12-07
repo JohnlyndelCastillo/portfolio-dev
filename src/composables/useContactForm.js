@@ -25,10 +25,11 @@ export function useContactForm({ serviceId, templateId, publicKey, turnstileSite
       widgetId = null
     }
     turnstileToken.value = ''
+    const containerWidth = turnstileContainer.value.getBoundingClientRect().width
     widgetId = window.turnstile.render(turnstileContainer.value, {
       sitekey: turnstileSiteKey,
       theme: isDark.value ? 'dark' : 'light',
-      size: typeof window !== 'undefined' && window.innerWidth < 420 ? 'compact' : 'normal',
+      size: containerWidth >= 300 ? 'flexible' : 'compact',
       callback: (token) => { turnstileToken.value = token },
       'expired-callback': () => { turnstileToken.value = '' },
     })
